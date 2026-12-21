@@ -1,7 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
     const path = decodeURIComponent(window.location.pathname);
-    const inSubfolder = path.includes("/Main Topics/");
-    const basePath = inSubfolder ? "../" : "";
+    let basePath = "";
+        if (path.includes("/ADHD-lessons/") || path.includes("/Auti-lessons/")) {
+            basePath = "../../";
+        } else if (path.includes("/Main Topics/")) {
+            basePath = "../";
+        }
 
     const navbarHTML = `
         <header class="fixed-top m-0 p-0">
