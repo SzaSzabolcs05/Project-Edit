@@ -1,6 +1,10 @@
 :root {
     --basic-color:#1e1c1b;
     --basic-background: #faeee0;
+    --adhd-color: #D4AF37;
+    --adhd-background: #FFF9E9;
+    --auti-color: #8A8448;
+    --auti-background: #F7EDb5;
 }
 
 html, body {
@@ -22,6 +26,17 @@ body{
     --bs-offcanvas-width: 300px;
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
 }
+.menu .offcanvas-header {
+    background-color: color-mix(in srgb, var(--basic-background) 20%, transparent);
+    position: relative;
+    justify-content: left;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+.menu .offcanvas-header .btn-close {
+    position: absolute;
+    right: 1rem;
+    margin: 0;
+}
 
 .navbar {
     background-color: var(--basic-background);
@@ -34,25 +49,31 @@ body{
 }
 
 body[data-theme = "adhd"] {
-    background-color: #FFF9E9;
-    color: #D4AF37;
+    background-color: var(--adhd-background);
+    color: var(--adhd-color);
 }
 body[data-theme = "adhd"] .navbar{
-    background-color: #D4AF37;
+    background-color: var(--adhd-color);
+}
+body[data-theme = "adhd"] .menu .offcanvas-header {
+    background-color: color-mix(in srgb, var(--adhd-color) 20%, transparent);
 }
 .menu a[href*="ADHD-home.html"] {
-    background-color: #D4AF37;
+    background-color: var(--adhd-color);
 }
 
 body[data-theme = "auti"] {
-    background-color: #F7EDb5;
-    color: #8A8448;
+    background-color: var(--auti-background);
+    color: var(--auti-color);
 }
 body[data-theme = "auti"] .navbar{
-    background-color: #8A8448;
+    background-color: var(--auti-color);
+}
+body[data-theme = "auti"] .menu .offcanvas-header {
+    background-color: color-mix(in srgb, var(--auti-color) 20%, transparent);
 }
 .menu a[href*="Auti-home.html"] {
-    background-color: #8a8448;
+    background-color: var(--auti-color);
 }
 
 .hamburger-btn {
