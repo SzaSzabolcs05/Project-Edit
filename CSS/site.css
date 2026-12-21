@@ -1,13 +1,13 @@
 :root {
-    --bs-color:#1e1c1b;
-    --bs-background: #faeee0;
+    --basic-color:#1e1c1b;
+    --basic-background: #faeee0;
 }
 
 html, body {
     margin: 0;
     padding: 0;
-    background-color: var(--bs-background);
-    color: var(--bs-color);
+    background-color: var(--basic-background);
+    color: var(--basic-color);
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
@@ -24,13 +24,12 @@ body{
 }
 
 .navbar {
-    background-color: var(--bs-background);
+    background-color: var(--basic-background);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .navbar-placeholder {
-    min-height: 100vh;
-    background-color: var(--bs-background);
+    background-color: var(--basic-background);
     padding-top: 70px;
 }
 
@@ -67,7 +66,7 @@ body[data-theme = "auti"] .navbar{
     border: 1px solid rgba(0, 0, 0, 0.45);
     border-radius: 5px;
     font-size: 1.5rem;
-    color: var(--bs-color);
+    color: var(--basic-color);
     cursor: pointer;
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
