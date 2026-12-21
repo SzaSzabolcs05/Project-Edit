@@ -1,10 +1,12 @@
 :root {
     --basic-color:#1e1c1b;
     --basic-background: #faeee0;
-    --adhd-color: #D4AF37;
-    --adhd-background: #FFF9E9;
-    --auti-color: #8A8448;
-    --auti-background: #F7EDb5;
+    --adhd-color: #FFD700;
+    --adhd-background: #fff8dd;
+    --adhd-text-color: #debb00;
+    --auti-color: #87e2eb;
+    --auti-background: #f3fafd;
+    --auti-text-color: #517f91;
 }
 
 html, body {
@@ -19,9 +21,13 @@ body{
     min-height: 100vh;
 }
 
+p {
+    color: black;
+}
+
 /* Menü formázása */
 .menu {
-    background-color: rgba(255, 223, 167, 0.5); /* a 0.75 az áttetszőség (0 és 1 között) */
+    background-color: color-mix(in srgb, var(--basic-background) 60%, transparent);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     --bs-offcanvas-width: 300px;
@@ -112,6 +118,7 @@ body{
 
 .topic-card-body p {
     font-size: 0.8rem;
+    color: black;
 }
 
 /* ADHD témához tartozó stílusok */
@@ -122,14 +129,15 @@ body[data-theme = "adhd"] {
 body[data-theme = "adhd"] .navbar{
     background-color: var(--adhd-color);
 }
-body[data-theme = "adhd"] .menu .offcanvas-header {
-    background-color: color-mix(in srgb, var(--adhd-color) 20%, transparent);
-}
-body[data-theme="adhd"] .topic-card-body h5 {
-    color: var(--adhd-color);
+body[data-theme = "adhd"] .menu{
+    background-color: color-mix(in srgb, var(--adhd-background) 70%, transparent);
 }
 .menu a[href*="ADHD-home.html"] {
     background-color: var(--adhd-color);
+}
+body[data-theme="adhd"] h1, body[data-theme="adhd"] h5{
+    color: var(--adhd-text-color);
+    -webkit-text-stroke: 0;
 }
 
 /* Autizmus témához tartozó stílusok */
@@ -143,8 +151,9 @@ body[data-theme = "auti"] .navbar{
 body[data-theme = "auti"] .menu .offcanvas-header {
     background-color: color-mix(in srgb, var(--auti-color) 20%, transparent);
 }
-body[data-theme="auti"] .topic-card-body h5 {
-    color: var(--auti-color);
+body[data-theme="auti"] h1, body[data-theme="auti"] h5{
+    color: var(--auti-text-color);
+    -webkit-text-stroke: 0;
 }
 .menu a[href*="Auti-home.html"] {
     background-color: var(--auti-color);
