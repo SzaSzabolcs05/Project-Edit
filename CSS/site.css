@@ -1,106 +1,82 @@
+:root {
+    --bs-color:#1e1c1b;
+    --bs-background: #faeee0;
+}
+
 html, body {
     margin: 0;
     padding: 0;
-    background-color: var(--krem-hatter);
-    color: var(--szoveg-sotet);
+    background-color: var(--bs-background);
+    color: var(--bs-color);
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
-/* Színváltozók - könnyen módosítható kávés/krém paletta */
-:root {
-    --kave-sotet: #3c2a21;      /* Mély eszpresszó - header */
-    --kave-kozepes: #5c4033;    /* Pörkölt kávé - hover, gombok */
-    --kave-latte: #a68a64;      /* Latte / karamell - kiemelések */
-    --krem-hatter: #f6f1eb;     /* Meleg krém - fő háttér */
-    --krem-kartya: #fffdfb;     /* Világos krém - kártyák háttere */
-    --szoveg-sotet: #2b1d14;    /* Sötét kávébarna - olvasható szöveg */
+body{
+    min-height: 100vh;
 }
 
-/* Alap beállítások */
-body {
-    background-color: var(--krem-hatter);
-    color: var(--szoveg-sotet);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+.menu {
+    background-color: rgba(255, 223, 167, 0.5); /* a 0.75 az áttetszőség (0 és 1 között) */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    --bs-offcanvas-width: 300px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
 }
 
-/* Header / Navigációs sáv */
-.coffee-navbar {
-    background-color: var(--kave-sotet);
-    box-shadow: 0 2px 10px rgba(43, 29, 20, 0.25);
-    width: 100%;
+.navbar {
+    background-color: var(--bs-background);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.coffee-navbar .navbar-brand,
-.coffee-navbar .nav-link {
-    color: var(--krem-hatter);
-    transition: color 0.2s ease;
+.navbar-placeholder {
+    min-height: 100vh;
+    background-color: var(--bs-background);
+    padding-top: 70px;
 }
 
-.coffee-navbar .nav-link:hover,
-.coffee-navbar .nav-link.active {
-    color: var(--kave-latte);
+body[data-theme = "adhd"] {
+    background-color: #FFF9E9;
+    color: #D4AF37;
+}
+body[data-theme = "adhd"] .navbar{
+    background-color: #D4AF37;
+}
+.menu a[href*="ADHD-home.html"] {
+    background-color: #D4AF37;
 }
 
-/* Hamburger gomb a jobb oldalon */
+body[data-theme = "auti"] {
+    background-color: #F7EDb5;
+    color: #8A8448;
+}
+body[data-theme = "auti"] .navbar{
+    background-color: #8A8448;
+}
+.menu a[href*="Auti-home.html"] {
+    background-color: #8a8448;
+}
+
 .hamburger-btn {
-    border: 1px solid rgba(246, 241, 235, 0.35);
-    color: var(--krem-hatter);
-    padding: 0.35rem 0.65rem;
-    border-radius: 0.5rem;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.45);
+    border-radius: 5px;
+    font-size: 1.5rem;
+    color: var(--bs-color);
+    cursor: pointer;
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.hamburger-btn:hover {
-    background-color: var(--kave-kozepes);
-    border-color: var(--kave-latte);
-    color: #fff;
+.hamburger-btn i {
+    display: block;
+    line-height: 1;
 }
 
-/* Bal oldali becsúszó panel (Offcanvas) */
-.coffee-offcanvas {
-    background-color: var(--krem-hatter);
-    color: var(--szoveg-sotet);
-    border-right: 2px solid var(--kave-latte);
-}
-
-.coffee-offcanvas .offcanvas-header {
-    background-color: var(--kave-sotet);
-    color: var(--krem-hatter);
-}
-
-.coffee-offcanvas .list-group-item {
-    background-color: transparent;
-    border-color: rgba(166, 138, 100, 0.3);
-    color: var(--szoveg-sotet);
-    transition: background-color 0.2s ease, padding-left 0.2s ease;
-}
-
-.coffee-offcanvas .list-group-item:hover {
-    background-color: rgba(166, 138, 100, 0.18);
-    padding-left: 1.5rem;
-}
-
-/* Tananyag kártyák */
-.coffee-card {
-    background-color: var(--krem-kartya);
-    border: 1px solid rgba(166, 138, 100, 0.25);
-    border-radius: 1rem;
-    box-shadow: 0 4px 14px rgba(60, 42, 33, 0.06);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.coffee-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(60, 42, 33, 0.12);
-}
-
-.btn-coffee {
-    background-color: var(--kave-kozepes);
-    color: var(--krem-hatter);
-    border: none;
-}
-
-.btn-coffee:hover {
-    background-color: var(--kave-sotet);
-    color: #fff;
+.hamburger-btn:hover{
+    color: grey;
 }
